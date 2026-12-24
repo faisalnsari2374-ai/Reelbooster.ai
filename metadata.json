@@ -1,0 +1,6 @@
+{
+  "name": "ReelBoost AI",
+  "description": "AI-powered social media creator studio for Instagram captions, Facebook Reels, Hindi and English scripts, hashtags, YouTube metadata, BGMI gaming content, and video analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
