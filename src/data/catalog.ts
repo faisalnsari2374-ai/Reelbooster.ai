@@ -11,6 +11,14 @@ export const ASSETS = {
   videoLab: '/src/assets/images/video_analysis_thumb_1798064819971.jpg',
   bgmiBanner: '/src/assets/images/bgmi_gaming_banner_1798064819848.jpg',
   avatar: '/src/assets/images/creator_avatar_1798064818789.jpg',
+  upiQr: '/assets/aistudio/GooglePay_QR_2cbfc85e.png',
+} as const;
+
+export const UPI_PAYMENT_CONFIG = {
+  payeeName: 'Faisal Ansari',
+  upiId: 'faisalnsari2374@okicici',
+  qrImagePath: ASSETS.upiQr,
+  notePrefix: 'ReelBoost AI',
 } as const;
 
 export const LANGUAGE_OPTIONS: Array<{ value: LanguageCode; label: string; short: string }> = [
@@ -229,13 +237,13 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     monthlyPriceInr: 0,
     annualPriceInr: 0,
     monthlyPriceUsd: 0,
-    dailyLimit: 8,
-    monthlyCredits: 25,
-    videoAnalysesPerDay: 2,
+    dailyLimit: 3,
+    monthlyCredits: 10,
+    videoAnalysesPerDay: 1,
     adsEnabled: true,
     features: [
-      '8 daily AI generations across all text tools',
-      '2 video clip analyses per day',
+      '3 daily AI generations across all text tools',
+      '1 video clip analysis per day',
       'Hindi, English & Hinglish outputs',
       'Earn +2 bonus credits via Rewarded Ad slots',
       'Local generation history & JSON export',

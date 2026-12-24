@@ -2,6 +2,7 @@ import { ASSETS, getPlanById } from '../data/catalog';
 import type {
   HistoryItem,
   LocalUserRecord,
+  PaymentRequest,
   PlanId,
   UserProfileState,
 } from '../types/reelboost';
@@ -11,6 +12,7 @@ const KEYS = {
   sessionUserId: 'reelboost.session.userId.v1',
   profilePrefix: 'reelboost.profile.v1.',
   historyPrefix: 'reelboost.history.v1.',
+  paymentsPrefix: 'reelboost.payments.v1.',
 } as const;
 
 export function todayIsoDate(): string {
@@ -167,6 +169,14 @@ export function loadHistory(userId: string): HistoryItem[] {
 export function saveHistory(userId: string, items: HistoryItem[]): void {
   // Keep latest 150 items so localStorage remains snappy
   writeJson(`${KEYS.historyPrefix}${userId}`, items.slice(0, 150));
+}
+
+export function loadPaymentRequests(userId: string): PaymentRequest[] {
+  return readJson<PaymentRequest[]>(`${KEYS.paymentsPrefix}${userId}`, []);
+}
+
+export function savePaymentRequests(userId: string, items: PaymentRequest[]): void {
+  writeJson(`${KEYS.paymentsPrefix}${userId}`, items.slice(0, 50));
 }
 
 export async function registerLocalAccount(input: {

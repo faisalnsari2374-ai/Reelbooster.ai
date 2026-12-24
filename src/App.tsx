@@ -14,6 +14,7 @@ import { getPlanById } from './data/catalog';
 import type {
   AppPage,
   HistoryItem,
+  PaymentRequest,
   PlanId,
   ToastMessage,
   ToolId,
@@ -23,9 +24,11 @@ import {
   exportUserDataAsJson,
   getActiveSessionUserId,
   loadHistory,
+  loadPaymentRequests,
   loadUserProfile,
   makeId,
   saveHistory,
+  savePaymentRequests,
   saveUserProfile,
   setActiveSessionUserId,
   startGuestSession,
@@ -47,6 +50,7 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [profile, setProfile] = useState<UserProfileState | null>(null);
   const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [paymentRequests, setPaymentRequests] = useState<PaymentRequest[]>([]);
   const [activePage, setActivePage] = useState<AppPage>('home');
   const [selectedToolId, setSelectedToolId] = useState<ToolId | null>(null);
   const [pendingHistoryItem, setPendingHistoryItem] = useState<HistoryItem | null>(null);
@@ -72,12 +76,14 @@ export default function App() {
     if (savedProfile) {
       setProfile(savedProfile);
       setHistory(loadHistory(savedProfile.id));
+      setPaymentRequests(loadPaymentRequests(savedProfile.id));
     }
   }, []);
 
   const handleAuthenticated = useCallback((nextProfile: UserProfileState) => {
     setProfile(nextProfile);
     setHistory(loadHistory(nextProfile.id));
+    setPaymentRequests(loadPaymentRequests(nextProfile.id));
     setActivePage('home');
     pushToast(`Welcome, ${nextProfile.name.split(' ')[0]}`, 'success');
   }, [pushToast]);
@@ -86,6 +92,7 @@ export default function App() {
     const guest = startGuestSession();
     setProfile(guest);
     setHistory(loadHistory(guest.id));
+    setPaymentRequests(loadPaymentRequests(guest.id));
     setActivePage('home');
     pushToast('Signed in as Guest creator', 'info');
   }, [pushToast]);
@@ -94,6 +101,7 @@ export default function App() {
     setActiveSessionUserId(null);
     setProfile(null);
     setHistory([]);
+    setPaymentRequests([]);
     setSelectedToolId(null);
     setActivePage('home');
     pushToast('Signed out from this device', 'info');
@@ -248,6 +256,24 @@ export default function App() {
     );
   }, [pushToast]);
 
+  const handleSubmitPaymentRequest = useCallback((request: PaymentRequest) => {
+    setPaymentRequests((prev) => {
+      const next = [request, ...prev];
+      if (profile) savePaymentRequests(profile.id, next);
+      return next;
+    });
+    pushToast('Payment reference saved as pending verification', 'success');
+  }, [profile, pushToast]);
+
+  const handleDeletePaymentRequest = useCallback((id: string) => {
+    setPaymentRequests((prev) => {
+      const next = prev.filter((r) => r.id !== id);
+      if (profile) savePaymentRequests(profile.id, next);
+      return next;
+    });
+    pushToast('Payment submission removed', 'info');
+  }, [profile, pushToast]);
+
   const handleExportData = useCallback(() => {
     if (!profile) return;
     exportUserDataAsJson(profile, history);
@@ -340,8 +366,11 @@ export default function App() {
         {activePage === 'plans' && (
           <PlansView
             profile={profile}
+            paymentRequests={paymentRequests}
             onSelectPlan={handleSelectPlan}
             onAddCredits={handleAddCredits}
+            onSubmitPaymentRequest={handleSubmitPaymentRequest}
+            onDeletePaymentRequest={handleDeletePaymentRequest}
             onToast={pushToast}
           />
         )}

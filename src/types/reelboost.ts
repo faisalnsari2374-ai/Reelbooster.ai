@@ -133,6 +133,21 @@ export interface AdMobPlacement {
   rewardText?: string;
 }
 
+export interface PaymentRequest {
+  id: string;
+  itemType: 'plan' | 'credits';
+  itemId: string;
+  itemName: string;
+  amountInr: number;
+  billingCycle?: 'monthly' | 'annual';
+  creditsAwarded?: number;
+  utrNumber: string;
+  payerUpiId?: string;
+  method: 'qr' | 'upi-id';
+  status: 'pending-verification';
+  createdAt: string;
+}
+
 export interface LocalUserRecord {
   id: string;
   name: string;
